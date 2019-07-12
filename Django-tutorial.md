@@ -1,1 +1,4 @@
-Welcome to the MySQL-IPEDS-colleges wiki!
+### Install virtual environment
+```
+$ pip3 install virtualenv
+```
