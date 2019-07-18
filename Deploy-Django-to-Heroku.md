@@ -28,5 +28,11 @@ $ psql postgres -U liyuan
 
 command used to enter mySQL shell:
 ```
-$ $ mysql -uliyuan
+$ mysql -uliyuan
+```
+
+MySQL shell 记录：
+```
+mysql> CREATE USER 'pgloader_my'@'localhost' IDENTIFIED BY 'gr/et50aumich' REQUIRE SSL;
+Query OK, 0 rows affected (0.07 sec)
 ```
