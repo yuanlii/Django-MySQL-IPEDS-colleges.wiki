@@ -33,6 +33,6 @@ $ mysql -uliyuan
 
 MySQL shell 记录：
 ```
-mysql> CREATE USER 'pgloader_my'@'localhost' IDENTIFIED BY 'gr/et50aumich' REQUIRE SSL;
+mysql> CREATE USER 'pgloader_my'@'localhost' IDENTIFIED BY 'password' REQUIRE SSL;
 Query OK, 0 rows affected (0.07 sec)
 ```
