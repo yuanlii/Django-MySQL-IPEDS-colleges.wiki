@@ -25,3 +25,8 @@ For example, I am using my user name to enter PostgreSQL shell (can refer [post]
 ```
 $ psql postgres -U liyuan
 ```
+
+command used to enter mySQL shell:
+```
+$ $ mysql -uliyuan
+```
