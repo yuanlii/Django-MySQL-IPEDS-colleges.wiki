@@ -18,3 +18,10 @@ With a couple of lines of config WhiteNoise allows your web app to serve its own
 ```
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 ```
+### Migrate database from MySQL to PostgreSQL
+First step is to enter Postgre shell locally, then you are able to launch pgAdmin (PostgreSQL UI). Inside pgAdmin, you will be able to manage your database, e.g., delete database, manage tables, etc.
+
+For example, I am using my user name to enter PostgreSQL shell (can refer [post](https://github.com/yuanlii/Postgre-project/wiki/PostgreSQL-Setup))
+```
+$ psql postgres -U liyuan
+```
