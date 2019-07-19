@@ -36,3 +36,8 @@ MySQL shell 记录：
 mysql> CREATE USER 'pgloader_my'@'localhost' IDENTIFIED BY 'password' REQUIRE SSL;
 Query OK, 0 rows affected (0.07 sec)
 ```
+
+command to list all users in mySQL:
+```
+mysql> SELECT User, Host from mysql.user;
+```
