@@ -1,4 +1,4 @@
-### check installation of `mysql`
+### Setup `mysql` dev environment
 ```
 $ brew install mysql 
 ```
@@ -10,10 +10,10 @@ or if you don't want/need a background service you can just run:
 ```
 $ mysql.server start
 ```
-Q: How to set `Path` on mySQL? 
+__Q: How to set `Path` on mySQL?__ 
 Can check this [post](https://apple.stackexchange.com/questions/176786/how-to-add-mysql-to-path-variable-to-resolve-mysql-command-not-found)
 
-Debugging:`python manage.py runserver` error的解决方法：
+__Debugging:`python manage.py runserver` error的解决方法：__
 try using 
 ```
 $ sudo /usr/local/mysql/support-files/mysql.server start 
