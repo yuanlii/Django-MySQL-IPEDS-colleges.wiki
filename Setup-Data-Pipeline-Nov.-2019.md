@@ -25,5 +25,24 @@ more solutions can check posts:
 - [How to add MySQL to $PATH variable to resolve “mysql: command not found”?](https://apple.stackexchange.com/questions/176786/how-to-add-mysql-to-path-variable-to-resolve-mysql-command-not-found)
 - [Can't connect to local MySQL server through socket '/tmp/mysql.sock](https://stackoverflow.com/questions/16325607/cant-connect-to-local-mysql-server-through-socket-tmp-mysql-sock)
 
+#### Check database info in mySQL
+show databases in mysql:
+```
+mysql> show databases;
+```
+display tables in mysql:
+```
+mysql> show tables;
+```
 
+## Set up Kafka
+- First need to install the Java Development Kit (JDK) - [link](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+
+- Then download the latest version of kafka - [link](https://kafka.apache.org/downloads)
+  - can choose the binary version
+  - download & install the suggested mirror version
+
+- Unpack the kafka package downloaded
+```
+```
 
