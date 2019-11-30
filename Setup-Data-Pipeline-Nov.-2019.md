@@ -131,7 +131,7 @@ config/server-2.properties:
 
 *In `nano`, use `CTRL+O` to write out, then hit `ENTER`, then use `CTRL+x` to exit
 
-After the setup, can start the two new nodes in separate termial windows (should already have zoo keeper running):
+After the setup, can start the two new nodes in separate terminal windows (should already have zoo keeper running):
 ```
 > bin/kafka-server-start.sh config/server-1.properties &
 ...
