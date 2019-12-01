@@ -323,6 +323,21 @@ $ bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-fil
 ```
 
 
+## Major vendor of Kafka
+- Cloudera
+- HortonWorks
+- AWS Kinesis => under EC2
+  - no need to set up server
+- Confluent 
+  - community version vs. enterprise version
+  - has multiple connectors  可以连接多样的data sources & applications
+
+
+推荐课程:
+Analyzing Big Data with Hive
+
+
+
 
 
 
