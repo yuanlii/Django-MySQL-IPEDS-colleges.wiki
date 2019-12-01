@@ -132,11 +132,13 @@ config/server-2.properties:
 *In `nano`, use `CTRL+O` to write out, then hit `ENTER`, then use `CTRL+x` to exit
 
 After the setup, can start the two new nodes in separate terminal windows (should already have zoo keeper running):
+
 ```
 > bin/kafka-server-start.sh config/server-1.properties &
 ...
 [2019-11-29 16:41:39,457] INFO [KafkaServer id=1] started (kafka.server.KafkaServer)
 ```
+
 ```
 > bin/kafka-server-start.sh config/server-2.properties &
 ...
@@ -172,7 +174,9 @@ my test message 1
 my test message 2
 ^C
 ```
+
 Then run `consumer` endpoint at `my-replicated-topic`:
+
 ```
 $ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic my-replicated-topic
 my test message 1
@@ -185,6 +189,7 @@ In order to kill broker 1, we first need to fetch info of `server-1.properties`:
 ```
 $ ps aux | grep server-1.properties
 ```
+
 output looks like:
 ```
 yuanli           82121   0.0  0.0  4268296    648 s010  R+
@@ -198,16 +203,20 @@ $ kill -9 82121
 ```
 
 Check which node is the leader for our topic now:
+
 ```
 $ bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic my-replicated-topic
 ```
+
 in my case, partition 0 seems to be the leader of our topic now (`Leader:0`)
+
 ```
 Topic:my-replicated-topic       PartitionCount:1        ReplicationFactor:3     Configs:
         Topic: my-replicated-topic      Partition: 0    Leader: 0       Replicas: 0,2,1 Isr: 0,2
 ```
 
 Then try reading the messages again:
+
 ```
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic my-replicated-topic
 ...
@@ -215,17 +224,20 @@ my test message 1
 my test message 2
 ^C
 ```
+
 => 说明虽然broker 1 has been killed, all the messages will be preserved and can be accessed via the other brokers
 => Kafka has good performance on fault-tolerance!
 
 *延伸：
 Q: How to list all available Kafka brokers in a cluster?
 The following command can do this!
+
 ```
 $ ./bin/zookeeper-shell.sh localhost:2181 ls /brokers/ids
 ```
 
 output looks like:
+
 ```
 Connecting to localhost:2181
 
@@ -244,6 +256,7 @@ Create a new file for testing purposed:
 ```
 $ echo -e "foo\nbar" > test.txt
 ```
+
 this will write `foo` and `bar` in a new file named `test.txt`
 
 Setup connector in standalone mode, pass in connection properties config, then file connection config, then file sync config (serialization). all configs here ship w/ Kafka and act as templates: [Start `connector`]
@@ -253,6 +266,7 @@ $ bin/connect-standalone.sh config/connect-standalone.properties config/connect-
 ```
 
 This will create a `test.sink.txt` file in the kafka directory:
+
 ```
 ~/Downloads/kafka_2.12-2.3.1
 $ ls
@@ -262,6 +276,7 @@ LICENSE       NOTICE        bin           config        libs          logs      
 
 
 To see the data in the consumer run the following:
+
 ```
 $ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic connect-test --from-beginning
 {"schema":{"type":"string","optional":false},"payload":"foo"}
@@ -269,17 +284,20 @@ $ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic connec
 ```
 
 Open another terminal, and add a new line to the `test.txt` file:
+
 ```
 $ echo "Another line" >> test.txt
 ```
 
 `test.txt` file currently looks like:
+
 ```
 foo
 bar
 Another line
 Hello World.
 ```
+
 Back to previous terminal, output:
 ```
 $ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic connect-test --from-beginning
