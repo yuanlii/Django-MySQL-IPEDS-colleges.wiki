@@ -149,7 +149,7 @@ Then Create new topic replicated to all 3 nodes:
 ```
 $ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 3 --partitions 1 --topic my-replicated-topic
 Created topic my-replicated-topic.
-``
+```
 
 Check the stats of the newly-created topic using `--describe` command:
 can tell there are 3 nodes running (`ReplicationFactor:3`)
