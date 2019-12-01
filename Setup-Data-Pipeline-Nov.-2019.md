@@ -322,6 +322,34 @@ Next step is to send some data to the topic:
 $ bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-file-input < file-input.txt 
 ```
 
+Run wordCount application using the demo on official website:
+```
+# Run WordCount application, this will terminate after a few seconds
+$ bin/kafka-run-class.sh org.apache.kafka.streams.examples.wordcount.WordCountDemo
+```
+
+Inspect the output by reading from the topic where the data was written
+Use the built-in String and Long deserializers
+```
+$ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
+            --topic streams-wordcount-output \
+            --from-beginning \
+            --formatter kafka.tools.DefaultMessageFormatter \
+            --property print.key=true \
+            --property print.value=true \
+            --property key.deserializer=org.apache.kafka.common.serialization.StringDeserializer \
+            --property value.deserializer=org.apache.kafka.common.serialization.LongDeserializer
+
+# Output should look like the following
+all     1
+lead    1
+to      1
+hello   1
+streams 2
+join    1
+kafka   3
+summit  1
+```
 
 ## Major vendor of Kafka
 - Cloudera
