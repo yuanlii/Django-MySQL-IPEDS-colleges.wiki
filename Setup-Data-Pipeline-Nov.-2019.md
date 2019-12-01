@@ -198,7 +198,7 @@ yuanli           82121   0.0  0.0  4268296    648 s010  R+
 in which the `82121` is the process id that are associated to this server (unique id)
 
 Use `kill -9 #process id` to kill the process, e.g,
-``
+```
 $ kill -9 82121
 ```
 
