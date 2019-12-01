@@ -322,13 +322,13 @@ Next step is to send some data to the topic:
 $ bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-file-input < file-input.txt 
 ```
 
-Run wordCount application using the demo on official website:
+Run wordCount application using the demo on official website:  *somehow failed
 ```
 # Run WordCount application, this will terminate after a few seconds
 $ bin/kafka-run-class.sh org.apache.kafka.streams.examples.wordcount.WordCountDemo
 ```
 
-Inspect the output by reading from the topic where the data was written
+Inspect the output by reading from the topic where the data was written    *somehow failed
 Use the built-in String and Long deserializers
 ```
 $ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
