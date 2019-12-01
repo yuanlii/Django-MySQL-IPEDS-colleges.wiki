@@ -224,6 +224,7 @@ The following command can do this!
 ```
 $ ./bin/zookeeper-shell.sh localhost:2181 ls /brokers/ids
 ```
+
 output looks like:
 ```
 Connecting to localhost:2181
@@ -233,6 +234,7 @@ WATCHER::
 WatchedEvent state:SyncConnected type:None path:null
 [0, 2]
 ```
+
 in my case, there are two brokers (id=0 and 2) in the cluster => meaning broker id =1 has been deleted
 
 ## Import and Export data via kafka
@@ -245,9 +247,11 @@ $ echo -e "foo\nbar" > test.txt
 this will write `foo` and `bar` in a new file named `test.txt`
 
 Setup connector in standalone mode, pass in connection properties config, then file connection config, then file sync config (serialization). all configs here ship w/ Kafka and act as templates: [Start `connector`]
+
 ```
 $ bin/connect-standalone.sh config/connect-standalone.properties config/connect-file-source.properties config/connect-file-sink.properties
 ```
+
 This will create a `test.sink.txt` file in the kafka directory:
 ```
 ~/Downloads/kafka_2.12-2.3.1
@@ -268,6 +272,7 @@ Open another terminal, and add a new line to the `test.txt` file:
 ```
 $ echo "Another line" >> test.txt
 ```
+
 `test.txt` file currently looks like:
 ```
 foo
