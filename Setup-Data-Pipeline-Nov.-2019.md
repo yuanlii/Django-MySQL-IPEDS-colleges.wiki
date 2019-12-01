@@ -148,6 +148,7 @@ Then Create new topic replicated to all 3 nodes:
 $ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 3 --partitions 1 --topic my-replicated-topic
 Created topic my-replicated-topic.
 ``
+
 Check the stats of the newly-created topic using `--describe` command:
 can tell there are 3 nodes running (`ReplicationFactor:3`)
 ```
@@ -162,6 +163,149 @@ $ bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic test
 Topic:test      PartitionCount:1        ReplicationFactor:1     Configs:
         Topic: test     Partition: 0    Leader: 0       Replicas: 0     Isr: 0
 ```
+
+## Test fault-tolerance in Kafka
+create a new `producer`, and sent some messages to it:
+```
+$ bin/kafka-console-producer.sh --broker-list localhost:9092 --topic my-replicated-topic
+my test message 1
+my test message 2
+^C
+```
+Then run `consumer` endpoint at `my-replicated-topic`:
+```
+$ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic my-replicated-topic
+my test message 1
+my test message 2
+```
+
+The `consumer` messages will be updated in real time once the messages in `producer` are created.
+
+In order to kill broker 1, we first need to fetch info of `server-1.properties`:
+```
+$ ps aux | grep server-1.properties
+```
+output looks like:
+```
+yuanli           82121   0.0  0.0  4268296    648 s010  R+
+...
+```
+in which the `82121` is the process id that are associated to this server (unique id)
+
+Use `kill -9 #process id` to kill the process, e.g,
+``
+$ kill -9 82121
+```
+
+Check which node is the leader for our topic now:
+```
+$ bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic my-replicated-topic
+```
+in my case, partition 0 seems to be the leader of our topic now (`Leader:0`)
+```
+Topic:my-replicated-topic       PartitionCount:1        ReplicationFactor:3     Configs:
+        Topic: my-replicated-topic      Partition: 0    Leader: 0       Replicas: 0,2,1 Isr: 0,2
+```
+
+Then try reading the messages again:
+```
+> bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic my-replicated-topic
+...
+my test message 1
+my test message 2
+^C
+```
+=> 说明虽然broker 1 has been killed, all the messages will be preserved and can be accessed via the other brokers
+=> Kafka has good performance on fault-tolerance!
+
+*延伸：
+Q: How to list all available Kafka brokers in a cluster?
+The following command can do this!
+```
+$ ./bin/zookeeper-shell.sh localhost:2181 ls /brokers/ids
+```
+output looks like:
+```
+Connecting to localhost:2181
+
+WATCHER::
+
+WatchedEvent state:SyncConnected type:None path:null
+[0, 2]
+```
+in my case, there are two brokers (id=0 and 2) in the cluster => meaning broker id =1 has been deleted
+
+## Import and Export data via kafka
+So far: 只是通过terminal来send & receive data, 但实际情况往往是需要import data 从data sources
+
+Create a new file for testing purposed:
+```
+$ echo -e "foo\nbar" > test.txt
+```
+this will write `foo` and `bar` in a new file named `test.txt`
+
+Setup connector in standalone mode, pass in connection properties config, then file connection config, then file sync config (serialization). all configs here ship w/ Kafka and act as templates: [Start `connector`]
+```
+$ bin/connect-standalone.sh config/connect-standalone.properties config/connect-file-source.properties config/connect-file-sink.properties
+```
+This will create a `test.sink.txt` file in the kafka directory:
+```
+~/Downloads/kafka_2.12-2.3.1
+$ ls
+LICENSE       NOTICE        bin           config        libs          logs          site-docs     test.sink.txt test.txt
+```
+=> 相当于read data from `test.txt` file, and output the data to `test.sink.txt` file
+
+
+To see the data in the consumer run the following:
+```
+$ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic connect-test --from-beginning
+{"schema":{"type":"string","optional":false},"payload":"foo"}
+{"schema":{"type":"string","optional":false},"payload":"bar"}
+```
+
+Open another terminal, and add a new line to the `test.txt` file:
+```
+$ echo "Another line" >> test.txt
+```
+`test.txt` file currently looks like:
+```
+foo
+bar
+Another line
+Hello World.
+```
+Back to previous terminal, output:
+```
+$ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic connect-test --from-beginning
+{"schema":{"type":"string","optional":false},"payload":"foo"}
+{"schema":{"type":"string","optional":false},"payload":"bar"}
+{"schema":{"type":"string","optional":false},"payload":"Another line"}
+{"schema":{"type":"string","optional":false},"payload":"Hello world."}
+```
+=> Again, `consumer` will update in real-time as we modified the `test.txt` file | super cool!!
+
+小结：connector 连接kafka和source file (in this case `test.txt` file), kafka will listen to any changes in the source file (`producer`), and can output another file (`test.sink.txt` in this case), meaning that it also connects to a `consumer`. 功能十分强大！
+
+
+## Stream data processing
+First, create a new topic named `stream-files-input`:
+```
+$ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic stream-files-inputCreated topic stream-files-input.
+```
+
+Next step is to send some data to the topic:
+```
+$ bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-file-input < file-input.txt 
+```
+
+
+
+
+
+
+
+
 
 
 
