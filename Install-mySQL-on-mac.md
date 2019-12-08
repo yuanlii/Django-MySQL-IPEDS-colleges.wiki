@@ -23,3 +23,7 @@ exit shell:
 mysql> exit;
 ```
 
+list existing users:
+```
+mysql> select * from mysql.user;
+```
