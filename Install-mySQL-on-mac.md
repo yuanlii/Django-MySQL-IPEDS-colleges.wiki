@@ -59,4 +59,7 @@ $ mysql -u [username] -p
 
 *More database operation related to users, check this post([How To Create a New User and Grant Permissions in MySQL](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql))
 
+## install `DBeaver`
+- [installation link](https://dbeaver.io/download/)
+
 
