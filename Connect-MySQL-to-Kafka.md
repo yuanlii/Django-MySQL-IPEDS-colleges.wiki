@@ -45,4 +45,18 @@ output looks like:
 2019-12-01 08:29:08,151 INFO   ||  [Worker clientId=connect-1, groupId=1] Finished starting connectors and tasks   [org.apache.kafka.connect.runtime.distributed.DistributedHerder]
 ```
 
+then check the status of Kafka Connect service:
+```
+$ curl -H "Accept:application/json" localhost:8083/
+
+```
+check the list of connectors, again using your IP address in place of localhost:
+```
+$ curl -H "Accept:application/json" localhost:8083/connectors/
+```
+
+
+
+
+
 
