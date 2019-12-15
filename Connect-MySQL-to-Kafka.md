@@ -70,6 +70,9 @@ $ docker ps -a
 ```
 If any are still running, simply stop them using docker stop <name> or docker stop <containerId>
 
+### Next step
+Can use `docker compose` (file can be found in the [debezium example repo](https://github.com/debezium/debezium-examples/tree/master/tutorial))
+
 
 
 
