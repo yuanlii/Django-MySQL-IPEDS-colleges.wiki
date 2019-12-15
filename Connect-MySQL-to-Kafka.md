@@ -1,15 +1,17 @@
-Start ZooKeeper:
+tutorial can be found [here](https://debezium.io/documentation/reference/0.10/tutorial.html)
+### Setup
+1.Start `ZooKeeper`:
 ```
 $ docker run -it --rm --name zookeeper -p 2181:2181 -p 2888:2888 -p 3888:3888 debezium/zookeeper:1.0
 ```
 
-Start Kafka:
+2.Start `Kafka`:
 since error message shows port 9092 has already been used. Tried `9095` instead:
 ```
 $ docker run -it --rm --name kafka -p 9095:9095 --link zookeeper:zookeeper debezium/kafka:1.0
 ```
 
-__Start a MySQL database:__
+3.__Start a MySQL database:__
 ```
 $ docker run -it --rm --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=debezium -e MYSQL_USER=mysqluser -e MYSQL_PASSWORD=mysqlpw debezium/example-mysql:1.0
 ```
@@ -21,7 +23,7 @@ If success, can see the message:
 Version: '5.7.28-log'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server (GPL)
 ```
 
-__Start a MySQL command line client:__
+4.__Start a MySQL command line client:__
 ```
 $ docker run -it --rm --name mysqlterm --link mysql --rm mysql:5.7 sh -c 'exec mysql -h"$MYSQL_PORT_3306_TCP_ADDR" -P"$MYSQL_PORT_3306_TCP_PORT" -uroot -p"$MYSQL_ENV_MYSQL_ROOT_PASSWORD"'
 ```
@@ -31,7 +33,7 @@ mysql>
 ```
 Can play around with the mysql database a bit.
 
-__Start Kafka connect:__
+5.__Start Kafka connect:__
 ```
 $ docker run -it --rm --name connect -p 8083:8083 -e GROUP_ID=1 -e CONFIG_STORAGE_TOPIC=my_connect_configs -e OFFSET_STORAGE_TOPIC=my_connect_offsets -e STATUS_STORAGE_TOPIC=my_connect_statuses --link zookeeper:zookeeper --link kafka:kafka --link mysql:mysql debezium/connect:1.0
 ```
@@ -54,6 +56,19 @@ check the list of connectors, again using your IP address in place of localhost:
 ```
 $ curl -H "Accept:application/json" localhost:8083/connectors/
 ```
+
+### Stop Docker containers
+After all the works done, can stop the containers by using:
+```
+$ docker stop mysqlterm watcher connect mysql kafka zookeeper
+```
+Since we used the --rm flag when starting the connectors, Docker should remove them right after it stops them.
+
+Use the following to check the container status in docker: 
+```
+$ docker ps -a 
+```
+If any are still running, simply stop them using docker stop <name> or docker stop <containerId>
 
 
 
