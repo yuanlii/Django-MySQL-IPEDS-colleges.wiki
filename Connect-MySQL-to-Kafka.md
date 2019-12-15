@@ -72,6 +72,8 @@ If any are still running, simply stop them using docker stop <name> or docker st
 
 ### Next step
 Can use `docker compose` (file can be found in the [debezium example repo](https://github.com/debezium/debezium-examples/tree/master/tutorial))
+We provide Docker Compose files for running the tutorial with MySQL, Postgres, MongoDB, SQL Server and Oracle.
+
 
 
 
