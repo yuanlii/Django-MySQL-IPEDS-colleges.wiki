@@ -1,4 +1,9 @@
-tutorial can be found [here](https://debezium.io/documentation/reference/0.10/tutorial.html)
+- This tutorial can be found [here](https://debezium.io/documentation/reference/0.10/tutorial.html)
+- more references:
+  - [Debezium Connector for MySQL](https://debezium.io/documentation/reference/0.10/connectors/mysql.html)
+  - [debezium/debezium-examples](https://github.com/debezium/debezium-examples/tree/master/tutorial#using-mysql-and-the-avro-message-format)
+
+
 ### Setup
 1.Start `ZooKeeper`:
 ```
