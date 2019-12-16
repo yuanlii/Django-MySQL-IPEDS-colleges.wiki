@@ -2,6 +2,8 @@
 - more references:
   - [Debezium Connector for MySQL](https://debezium.io/documentation/reference/0.10/connectors/mysql.html)
   - [debezium/debezium-examples](https://github.com/debezium/debezium-examples/tree/master/tutorial#using-mysql-and-the-avro-message-format)
+  - [kafka-stack-docker-compose](https://github.com/simplesteph/kafka-stack-docker-compose)
+    - linkedin course learning materials => good for advanced topics when need to set up Kafka in Docker (write your own version of Docker compose files!)
 
 
 ### Setup
