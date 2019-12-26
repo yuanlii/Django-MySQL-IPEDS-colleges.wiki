@@ -82,7 +82,8 @@ Can use `docker compose` (file can be found in the [debezium example repo](https
 We provide Docker Compose files for running the tutorial with MySQL, Postgres, MongoDB, SQL Server and Oracle.
 *from official documentation
 
-example: set up Kafka with mysql using docker-compose
+__example: set up Kafka with mysql using docker-compose__
+can run & execute `debezium-connect-mysql.sh` directly =>
 1) `docker-compose-mysql.yaml`
 ```
 version: '2'
